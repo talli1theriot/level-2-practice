@@ -40,6 +40,10 @@ function makeCard(item) {
         const card = document.createElement("div");
         card.className = "bg-white rounded-xl shadow p-4";
 
+        if (myList.includes(name)) {
+            card.classList.add("ring-2", "ring-amber-400");
+        }
+
         if (item.person.image) {
            const picture = document.createElement("img");
            picture.src = item.person.image.medium; 
@@ -57,6 +61,7 @@ function makeCard(item) {
         addButton.textContent = "★ Add";
         addButton.addEventListener("click", function() {
             addToList(name);
+            card.classList.add("ring-2", "ring-amber-400");
         });
 
         card.appendChild(title);
