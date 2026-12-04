@@ -42,6 +42,12 @@ function makeCard(item) {
 
         if (myList.includes(name)) {
             card.classList.add("ring-2", "ring-amber-400");
+
+            const badge = document.createElement("span");
+            badge.className = "text-xs bg-amber-100 text-amber-800 rounded-full px-2 py-1";
+            badge.textContent = "On my list";
+
+            card.appendChild(badge);
         }
 
         if (item.person.image) {
@@ -55,6 +61,13 @@ function makeCard(item) {
         const title = document.createElement("h2");
         title.className = "text-lg font-semibold";
         title.textContent = name;
+
+        if (item.person.birthday) {
+            const info = document.createElement("p");
+            info.className = "text-sm text-slate-500";
+            info.textContent = item.person.birthday;
+            card.appendChild(info);
+        }
 
         const addButton = document.createElement("button");
         addButton.className = "mt-3 text-sm border rounded-full px-3 py-1 hover:bg-amber-100";
@@ -117,6 +130,10 @@ let notes = [];
 
 function saveNote() {
 
+    if (noteName.value === "") {
+        return;
+    }
+
     const note = {
         name: noteName.value,
         stars: Number(noteStars.value),
@@ -128,6 +145,10 @@ function saveNote() {
     localStorage.setItem("notes", JSON.stringify(notes));
 
     showNotes();
+
+    noteName.value = "";
+    noteStars.value = "5";
+    noteText.value = "";
 }
 
 noteSaveButton.addEventListener("click", saveNote);
@@ -139,6 +160,10 @@ function showNotes() {
 
         const card = document.createElement("div");
         card.className = "bg-white rounded-xl shadow p-4";
+
+        if (note.stars === 5) {
+            card.classList.add("ring-2", "ring-amber-400");
+        }
 
         const title = document.createElement("h3");
         title.textContent = note.name;
